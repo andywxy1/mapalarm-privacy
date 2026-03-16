@@ -1,59 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MapAlarm — Privacy Policy</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            max-width: 700px;
-            margin: 40px auto;
-            padding: 0 20px;
-            line-height: 1.7;
-            color: #333;
-        }
-        h1 { font-size: 1.8em; }
-        h2 { font-size: 1.3em; margin-top: 2em; }
-        p { margin: 1em 0; }
-        .updated { color: #888; font-size: 0.9em; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MapAlarm — Never Miss Your Stop Again</title>
+<meta name="description" content="Location-based alarm for iOS. Set a destination, take a nap, and MapAlarm wakes you when you arrive.">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #ffffff; --bg2: #f4f7fa; --text: #1a1a2e; --text2: #555; --card: #fff;
+    --card-border: rgba(0,0,0,.06); --shadow: 0 2px 20px rgba(0,0,0,.06);
+    --grad: linear-gradient(135deg, #0a84ff, #00b4d8, #06d6a0);
+    --accent: #0a84ff; --accent2: #00b4d8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1117; --bg2: #161b22; --text: #e6edf3; --text2: #9ca3b0; --card: #1c2129;
+      --card-border: rgba(255,255,255,.08); --shadow: 0 2px 20px rgba(0,0,0,.3);
+    }
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 80px 24px; background: var(--grad); position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 70%, rgba(255,255,255,.12) 0%, transparent 60%); }
+  .hero-content { position: relative; z-index: 1; }
+  .app-icon { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 8px 40px rgba(0,0,0,.25); margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+  .hero .tagline { font-size: clamp(1.1rem, 3vw, 1.4rem); color: rgba(255,255,255,.9); margin: 12px 0 36px; font-weight: 400; }
+  .badge { display: inline-block; background: #000; color: #fff; padding: 14px 32px; border-radius: 14px; text-decoration: none; font-weight: 600; font-size: 1.05rem; transition: transform .2s, box-shadow .2s; }
+  .badge:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+  .badge-sub { display: block; font-size: .7rem; font-weight: 400; opacity: .8; margin-bottom: 2px; }
+
+  /* Sections */
+  section { padding: 96px 0; }
+  .section-title { text-align: center; font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; margin-bottom: 12px; letter-spacing: -0.01em; }
+  .section-sub { text-align: center; color: var(--text2); margin-bottom: 56px; font-size: 1.05rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+  /* Features */
+  .features-section { background: var(--bg2); }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .feature-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 28px 24px; box-shadow: var(--shadow); transition: transform .25s; }
+  .feature-card:hover { transform: translateY(-4px); }
+  .feature-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+  .feature-card h3 { font-size: 1.05rem; font-weight: 650; margin-bottom: 6px; }
+  .feature-card p { color: var(--text2); font-size: .92rem; line-height: 1.55; }
+
+  /* How It Works */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; text-align: center; counter-reset: step; }
+  .step { position: relative; }
+  .step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--grad); color: #fff; font-size: 1.4rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+  .step h3 { font-size: 1.1rem; font-weight: 650; margin-bottom: 8px; }
+  .step p { color: var(--text2); font-size: .93rem; max-width: 280px; margin: 0 auto; }
+
+  /* Support */
+  .support-section { background: var(--bg2); }
+  .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 680px) { .support-grid { grid-template-columns: 1fr; } }
+  .contact h3, .faq h3 { font-size: 1.2rem; font-weight: 650; margin-bottom: 18px; }
+  .contact-email { color: var(--accent); text-decoration: none; font-weight: 500; word-break: break-all; }
+  .contact-email:hover { text-decoration: underline; }
+  .contact p { color: var(--text2); margin-bottom: 12px; font-size: .95rem; }
+  details { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  summary { padding: 16px 20px; cursor: pointer; font-weight: 550; font-size: .95rem; list-style: none; display: flex; align-items: center; justify-content: space-between; user-select: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 1.3rem; font-weight: 300; color: var(--text2); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details .answer { padding: 0 20px 16px; color: var(--text2); font-size: .92rem; line-height: 1.65; }
+
+  /* Footer */
+  footer { text-align: center; padding: 40px 24px; border-top: 1px solid var(--card-border); }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  footer a:hover { text-decoration: underline; }
+  footer p { color: var(--text2); font-size: .85rem; margin-top: 8px; }
+
+  /* Scroll animations */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Price chip */
+  .price { display: inline-block; background: rgba(255,255,255,.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; padding: 6px 16px; border-radius: 20px; font-size: .85rem; font-weight: 600; margin-bottom: 24px; }
+</style>
 </head>
 <body>
-    <h1>MapAlarm — Privacy Policy</h1>
-    <p class="updated">Last updated: March 15, 2026</p>
 
-    <h2>Overview</h2>
-    <p>MapAlarm is a location-based alarm app. Your privacy is important to us. This policy explains what data MapAlarm accesses, how it is used, and your choices.</p>
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <img src="AppIcon.png" alt="MapAlarm App Icon" class="app-icon" width="128" height="128">
+    <h1>MapAlarm</h1>
+    <p class="tagline">Never miss your stop again.</p>
+    <span class="price">$2.99 &middot; iOS</span><br>
+    <a href="#" class="badge">
+      <span class="badge-sub">Download on the</span>App Store
+    </a>
+  </div>
+</section>
 
-    <h2>Location Data</h2>
-    <p>MapAlarm requests access to your device's location to monitor when you arrive at your chosen destination. Location data is processed entirely on your device. <strong>MapAlarm does not collect, transmit, store, or share your location data with any server, third party, or analytics service.</strong></p>
-    <p>You can revoke location access at any time in your device's Settings app. Without location access, the alarm feature will not function.</p>
+<!-- Features -->
+<section class="features-section" id="features">
+  <div class="container">
+    <h2 class="section-title reveal">Features</h2>
+    <p class="section-sub reveal">Everything you need to rest easy on the go.</p>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-icon" aria-hidden="true">&#x1F4CD;</span>
+        <h3>Location-Based Alarm</h3>
+        <p>Set any destination on the map with a customizable radius. The alarm triggers as you approach.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon" aria-hidden="true">&#x1F513;</span>
+        <h3>Works in Background</h3>
+        <p>Geofencing keeps working even when your phone is locked or the app is in the background.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon" aria-hidden="true">&#x1F50A;</span>
+        <h3>Plays Through Silent</h3>
+        <p>The alarm overrides silent mode so you never sleep through your stop.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon" aria-hidden="true">&#x1F4F3;</span>
+        <h3>Haptic Vibration</h3>
+        <p>Strong haptic feedback ensures you feel the alarm, even in a noisy environment.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon" aria-hidden="true">&#x1F3B5;</span>
+        <h3>5 Alarm Tones</h3>
+        <p>Choose from five distinct sounds designed to wake you gently or urgently.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon" aria-hidden="true">&#x1F30D;</span>
+        <h3>3 Languages</h3>
+        <p>Full support for English, 中文, and Espa&ntilde;ol with localized interface.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <h2>Notifications</h2>
-    <p>MapAlarm requests permission to send local notifications. These notifications are generated on your device to alert you when you arrive at your destination. No notification data is sent to any external server.</p>
+<!-- How It Works -->
+<section id="how">
+  <div class="container">
+    <h2 class="section-title reveal">How It Works</h2>
+    <p class="section-sub reveal">Three steps. Zero stress.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Pick a Destination</h3>
+        <p>Search or tap the map to drop a pin at your stop.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>Set &amp; Arm</h3>
+        <p>Choose your radius and alarm tone, then arm the alarm.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>Relax</h3>
+        <p>Take a nap. MapAlarm wakes you when you arrive.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <h2>Data Collection</h2>
-    <p>MapAlarm does not collect any personal data. Specifically:</p>
-    <ul>
-        <li>No analytics or tracking SDKs</li>
-        <li>No advertising frameworks</li>
-        <li>No user accounts or sign-in</li>
-        <li>No data transmitted off your device</li>
-        <li>No cookies or web tracking</li>
-    </ul>
-    <p>Your alarm destinations and settings are stored locally on your device using standard iOS storage and are not accessible to the developer or any third party.</p>
+<!-- Support -->
+<section class="support-section" id="support">
+  <div class="container">
+    <h2 class="section-title reveal">Support</h2>
+    <p class="section-sub reveal">We are here to help.</p>
+    <div class="support-grid">
+      <div class="contact reveal">
+        <h3>Contact</h3>
+        <p>Have a question or found a bug? Reach out and we will get back to you as soon as possible.</p>
+        <a class="contact-email" href="mailto:andywxy1@users.noreply.github.com">andywxy1@users.noreply.github.com</a>
+      </div>
+      <div class="faq reveal">
+        <h3>FAQ</h3>
+        <details>
+          <summary>Why does MapAlarm need "Always" location access?</summary>
+          <div class="answer">To monitor your location in the background and trigger the alarm when you approach your destination, iOS requires "Always" permission. MapAlarm uses energy-efficient geofencing and does not continuously track your GPS.</div>
+        </details>
+        <details>
+          <summary>Will MapAlarm drain my battery?</summary>
+          <div class="answer">No. MapAlarm relies on iOS geofencing, which is hardware-accelerated and extremely power-efficient. Battery impact is minimal compared to navigation apps.</div>
+        </details>
+        <details>
+          <summary>What if I force-quit the app?</summary>
+          <div class="answer">Force-quitting removes the app from memory and may prevent the alarm from firing. We recommend keeping MapAlarm running in the background. A notification backup is sent as a safety net.</div>
+        </details>
+        <details>
+          <summary>How do I change the alarm sound?</summary>
+          <div class="answer">Tap the settings icon on the main screen. Under "Alarm Tone," you can preview and select from five built-in sounds.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <h2>Third-Party Services</h2>
-    <p>MapAlarm uses Apple's MapKit for map display and location search. Your use of maps is subject to <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
+<!-- Footer -->
+<footer>
+  <a href="https://andywxy1.github.io/mapalarm-privacy/">Privacy Policy</a>
+  <p>&copy; 2026 MapAlarm. All rights reserved.</p>
+</footer>
 
-    <h2>Children's Privacy</h2>
-    <p>MapAlarm does not knowingly collect any information from children. The app does not require any personal information to function.</p>
-
-    <h2>Changes to This Policy</h2>
-    <p>If this policy is updated, the changes will be posted on this page with an updated date.</p>
-
-    <h2>Contact</h2>
-    <p>If you have questions about this privacy policy, please contact: <strong>andywxy1@users.noreply.github.com</strong></p>
+<script>
+  // Intersection Observer for scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
